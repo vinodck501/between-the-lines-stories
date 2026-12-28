@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vinodck501.github.io/between-the-lines-stories/sitemap.xml
