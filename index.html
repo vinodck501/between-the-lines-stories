@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ed">
+  <title>Between the Lines — stories for the days we live</title>
+  <style>
+    :root{--ink:#272825;--muted:#73746d;--paper:#f7f4ed;--card:#fffefa;--green:#354f43;--mint:#e1e9df;--peach:#f2ded0;--line:#e5e1d8;--serif:Georgia,'Times New Roman',serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
+    *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55} button,input,textarea,select{font:inherit} button{cursor:pointer}
+    .topbar{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,6vw,88px);background:rgba(247,244,237,.9)}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:-.5px}.brand-mark{width:29px;height:29px;background:var(--green);border-radius:50%;display:grid;place-items:center;color:#fff;font-size:16px}
+    .nav{display:flex;gap:27px;align-items:center}.nav a{color:#52534e;text-decoration:none;font-size:13px}.nav a:hover{text-decoration:underline}.nav .write-link{background:var(--green);color:#fff;padding:10px 16px;border-radius:6px;font-weight:600}
+    .hero{max-width:1120px;margin:0 auto;padding:78px 24px 54px;display:grid;grid-template-columns:1.25fr .75fr;gap:72px;align-items:center}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2px;font-weight:700;color:#657667;display:flex;align-items:center;gap:8px}.eyebrow:before{content:'';height:1px;width:22px;background:#657667}.hero h1{font:normal clamp(48px,7vw,82px)/.98 var(--serif);letter-spacing:-3.6px;margin:21px 0 19px;max-width:680px}.hero h1 em{font-weight:400;color:#66806b}.hero p{color:#66675f;font-size:16px;max-width:480px;margin:0 0 26px}.button{border:0;background:var(--green);color:#fff;border-radius:6px;padding:12px 17px;font-weight:650;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:9px}.button:hover{background:#263c32}.hero-note{background:var(--peach);padding:27px;border-radius:4px;transform:rotate(1.1deg);position:relative;max-width:345px;justify-self:center;box-shadow:0 12px 30px #4b40300c}.hero-note:after{content:'';position:absolute;width:38px;height:13px;background:#fff9;top:-6px;left:44%;transform:rotate(-4deg)}.hero-note .note-label{font-size:10px;text-transform:uppercase;letter-spacing:1.7px;color:#8d6550;font-weight:700}.hero-note blockquote{font:italic 25px/1.35 var(--serif);margin:15px 0 18px}.note-by{font-size:12px;color:#77685d}
+    .section{border-top:1px solid var(--line);padding:46px 24px 80px}.section-inner{max-width:1120px;margin:auto}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px}.section-head h2{font:normal 33px var(--serif);letter-spacing:-.8px;margin:8px 0 0}.section-head p{font-size:13px;color:var(--muted);margin:0}.stories{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:17px}.story{background:var(--card);border:1px solid var(--line);padding:23px;border-radius:5px;min-height:250px;display:flex;flex-direction:column}.story.feature{background:#e7ece4;border-color:#e7ece4}.story-top{display:flex;justify-content:space-between;align-items:center}.tag{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;font-weight:700;color:#55725c}.date{font-size:11px;color:#8b8b83}.story h3{font:normal 23px/1.2 var(--serif);margin:17px 0 10px}.story p{font-size:13px;color:#60625c;line-height:1.65;margin:0 0 20px}.story-foot{margin-top:auto;border-top:1px solid #d9ddd5;padding-top:14px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#777970}.response{color:var(--green);font-weight:650;display:flex;align-items:center;gap:5px}
+    .write-section{background:#e9eee7;padding:62px 24px}.write-grid{max-width:1020px;margin:auto;display:grid;grid-template-columns:.75fr 1.25fr;gap:64px;align-items:start}.write-copy h2{font:normal 42px/1.05 var(--serif);letter-spacing:-1.4px;margin:14px 0}.write-copy p{color:#656a62;font-size:14px;max-width:325px}.privacy{font-size:11px!important;border-left:2px solid #9aad9b;padding-left:12px;margin-top:22px}.form-card{background:var(--card);padding:25px;border:1px solid #dce2da;border-radius:5px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{margin-bottom:16px}.field label{font-size:11px;font-weight:700;display:block;margin-bottom:7px;color:#4b4d47}.field small{font-weight:400;color:#83847d}.field input,.field textarea,.field select{width:100%;background:#fbfaf7;border:1px solid #e3e1da;border-radius:4px;padding:11px 12px;color:var(--ink);outline:none;font-size:13px}.field input:focus,.field textarea:focus,.field select:focus{border-color:#718a76;box-shadow:0 0 0 2px #718a761c}.field textarea{height:103px;resize:vertical}.field textarea#storyText{height:137px}.form-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px}.check{display:flex;gap:8px;align-items:flex-start;font-size:11px;color:#72736c}.check input{accent-color:var(--green);margin-top:3px}.submit{white-space:nowrap}.toast{display:none;margin-top:13px;padding:10px 12px;background:#e5eee3;color:#35533a;border-radius:4px;font-size:12px}.footer{max-width:1120px;margin:auto;padding:20px 24px 34px;display:flex;justify-content:space-between;color:#85867f;font-size:11px}.footer .brand{font-size:15px;color:#60625b}.empty{grid-column:1/-1;text-align:center;padding:28px;color:var(--muted);background:var(--card);border:1px dashed var(--line);font-size:13px}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;gap:35px;padding-top:55px}.hero-note{justify-self:start;margin-left:10px}.hero h1{letter-spacing:-2.4px}.stories{grid-template-columns:1fr}.story{min-height:unset}.write-grid{grid-template-columns:1fr;gap:25px}.write-copy h2{font-size:36px}.nav{gap:14px}.nav a:not(.write-link){display:none}.section-head{display:block}.section-head p{margin-top:7px}.form-row{grid-template-columns:1fr;gap:0}.form-card{padding:18px}.footer{align-items:flex-start;gap:14px;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">b</span> between the lines</a>
+    <nav class="nav" aria-label="Main navigation"><a href="#stories">Read stories</a><a href="#about">Our space</a><a class="write-link" href="#write">Tell your story <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div><div class="eyebrow">A place for the whole truth</div><h1 id="hero-title">Some days are<br>hard to <em>hold.</em></h1><p>A quiet corner of the internet for the things you carry: the bright moments, the messy ones, and the dreams you haven't said out loud yet.</p><a class="button" href="#write">Put it into words <span aria-hidden="true">↘</span></a></div>
+      <aside class="hero-note" aria-label="A note from the community"><div class="note-label">A note from the community</div><blockquote>“Today, I let myself be proud of making it through.”</blockquote><div class="note-by">— shared here, with care</div></aside>
+    </section>
+    <section class="section" id="stories">
+      <div class="section-inner"><div class="section-head"><div><div class="eyebrow">Words from real days</div><h2>Stories we’re holding today</h2></div><p>Read gently. Leave room for someone else’s truth.</p></div>
+        <div class="stories" id="storyList" aria-live="polite">
+          <article class="story feature"><div class="story-top"><span class="tag">A small bright thing</span><span class="date">Today</span></div><h3>The light came back at 4:12</h3><p>I was walking home, still thinking about everything I hadn’t managed to do. Then the sun landed on the brick wall and for a minute, that was enough.</p><div class="story-foot"><span>Shared anonymously</span><span class="response">♡ &nbsp;A response is here</span></div></article>
+          <article class="story"><div class="story-top"><span class="tag">A hard feeling</span><span class="date">Yesterday</span></div><h3>It’s okay to be tired</h3><p>I keep telling everyone I’m fine. I think today I just need to say I’m worn out, and I don’t have a solution yet.</p><div class="story-foot"><span>Shared anonymously</span><span class="response">↗ &nbsp;Held with care</span></div></article>
+          <article class="story"><div class="story-top"><span class="tag">A daydream</span><span class="date">Yesterday</span></div><h3>A little house by the sea</h3><p>In my daydream there’s a kitchen window open to the salt air. Nobody is in a hurry. I make tea and listen to the waves.</p><div class="story-foot"><span>Shared anonymously</span><span class="response">♡ &nbsp;A response is here</span></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="write-section" id="write">
+      <div class="write-grid"><div class="write-copy"><div class="eyebrow">Your words belong here</div><h2>What kind of day was it?</h2><p>Tell a little or tell it all. Share what felt good, what hurt, or where your imagination took you.</p><p class="privacy">You can use a nickname or share anonymously. Your story will appear on this page in this browser.</p></div>
+        <form class="form-card" id="storyForm">
+          <div class="form-row"><div class="field"><label for="name">Name <small>(optional)</small></label><input id="name" name="name" maxlength="40" placeholder="Anonymous"></div><div class="field"><label for="kind">What are you sharing?</label><select id="kind" name="kind"><option>A good feeling</option><option>A hard feeling</option><option>A daydream or fantasy</option><option>A little bit of everything</option></select></div></div>
+          <div class="field"><label for="title">Give your story a title</label><input id="title" name="title" required maxlength="70" placeholder="A few words to begin…"></div>
+          <div class="field"><label for="storyText">Your story</label><textarea id="storyText" name="storyText" required maxlength="1600" placeholder="What happened today? What are you feeling, hoping, or imagining?"></textarea></div>
+          <div class="field"><label for="feeling">The feeling you’re leaving with <small>(optional)</small></label><input id="feeling" name="feeling" maxlength="60" placeholder="Relieved, curious, still figuring it out…"></div>
+          <div class="form-bottom"><label class="check"><input type="checkbox" required><span>I’m okay with this story being shared on this page.</span></label><button class="button submit" type="submit">Share my story <span aria-hidden="true">↗</span></button></div>
+          <div class="toast" id="toast" role="status">Your story has been added below. Thank you for sharing it.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer" id="about"><a class="brand" href="#home"><span class="brand-mark">b</span> between the lines</a><span>A softer place to be human. &nbsp; · &nbsp; Take what you need, leave kindness.</span></footer>
+  <script>
+    const form = document.querySelector('#storyForm');
+    const list = document.querySelector('#storyList');
+    const safe = value => { const el = document.createElement('span'); el.textContent = value; return el.innerHTML; };
+    function addStory(story, prepend = true) {
+      const card = document.createElement('article'); card.className = 'story';
+      card.innerHTML = `<div class="story-top"><span class="tag">${safe(story.kind)}</span><span class="date">Just now</span></div><h3>${safe(story.title)}</h3><p>${safe(story.text)}</p><div class="story-foot"><span>${story.name ? safe(story.name) : 'Shared anonymously'}${story.feeling ? ` · ${safe(story.feeling)}` : ''}</span><span class="response">♡ &nbsp;Received with care</span></div>`;
+      if (prepend) list.prepend(card); else list.append(card);
+    }
+    try { JSON.parse(localStorage.getItem('between-lines-stories') || '[]').forEach(s => addStory(s, false)); } catch (_) {}
+    form.addEventListener('submit', event => {
+      event.preventDefault(); if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const story = {name:data.get('name').trim(), kind:data.get('kind'), title:data.get('title').trim(), text:data.get('storyText').trim(), feeling:data.get('feeling').trim()};
+      addStory(story); try { const saved = JSON.parse(localStorage.getItem('between-lines-stories') || '[]'); saved.unshift(story); localStorage.setItem('between-lines-stories', JSON.stringify(saved.slice(0,30))); } catch (_) {}
+      form.reset(); const toast = document.querySelector('#toast'); toast.style.display='block'; setTimeout(() => toast.style.display='none', 4500); document.querySelector('#stories').scrollIntoView({behavior:'smooth'});
+    });
+  </script>
+</body>
+</html>
