@@ -93,30 +93,39 @@ function shopBlock(side, index) {
   const shell = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth), mat(shopColors[(index + (side > 0 ? 2 : 0)) % shopColors.length]));
   shell.position.set(side * .1, height / 2 - .16, 0); shell.castShadow = true; shell.receiveShadow = true; root.add(shell);
   const floors = Math.max(2, Math.floor(height / 3));
-  for (let f = 0; f < floors; f++) for (let k = 0; k < 3; k++) {
-    const win = new THREE.Mesh(new THREE.BoxGeometry(1.1 + rand() * .6, .95, .1), glass);
-    win.position.set(-width * .29 + k * width * .29, 2.4 + f * 2.45, depth * .5 + .055); root.add(win);
-    const sill = new THREE.Mesh(new THREE.BoxGeometry(1.45, .12, .25), mat('#84705c'));
-    sill.position.set(win.position.x, win.position.y - .57, depth * .5 + .12); root.add(sill);
+  const faceX = -side * (width / 2 + .08);
+  for (let f = 0; f < floors; f++) for (let k = 0; k < 4; k++) {
+    const win = new THREE.Mesh(new THREE.BoxGeometry(.11, .95, 1.1 + rand() * .5), glass);
+    win.position.set(faceX, 2.4 + f * 2.45, -depth * .36 + k * depth * .24); root.add(win);
+    const sill = new THREE.Mesh(new THREE.BoxGeometry(.24, .12, 1.56), mat('#84705c'));
+    sill.position.set(faceX - side * .08, win.position.y - .57, win.position.z); root.add(sill);
   }
-  const shop = new THREE.Mesh(new THREE.BoxGeometry(width * .94, 2.35, .2), mat('#221e1a'));
-  shop.position.set(0, 1.25, depth * .5 + .12); root.add(shop);
+  const shop = new THREE.Mesh(new THREE.BoxGeometry(.18, 2.35, width * .88), mat('#221e1a'));
+  shop.position.set(faceX, 1.25, 0); root.add(shop);
+  const shutter = new THREE.Mesh(new THREE.BoxGeometry(.08, 1.68, width * .36), mat('#8f8879', .86, .22));
+  shutter.position.set(faceX - side * .11, 1.22, -width * .25); root.add(shutter);
+  for (let y = .52; y < 1.95; y += .2) {
+    const rib = new THREE.Mesh(new THREE.BoxGeometry(.04, .035, width * .35), mat('#5e5a50'));
+    rib.position.set(shutter.position.x - side * .05, y, shutter.position.z); root.add(rib);
+  }
   const board = new THREE.Mesh(new THREE.PlaneGeometry(width * .93, 1.02), new THREE.MeshBasicMaterial({ map: signTexture(districtNames[index % districtNames.length][1], districtNames[index % districtNames.length][2]) }));
-  board.position.set(0, 3.25, depth * .5 + .25); root.add(board);
-  const awning = new THREE.Mesh(new THREE.BoxGeometry(width * .94, .22, 2.1), mat(districtNames[index % districtNames.length][2], .8));
-  awning.position.set(0, 2.55, depth * .5 + .94); awning.castShadow = true; root.add(awning);
+  board.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2;
+  board.position.set(faceX - side * .15, 3.25, 0); root.add(board);
+  const awningX = -side * (width / 2 + 1.02);
+  const awning = new THREE.Mesh(new THREE.BoxGeometry(2.1, .22, width * .94), mat(districtNames[index % districtNames.length][2], .8));
+  awning.position.set(awningX, 2.55, 0); awning.castShadow = true; root.add(awning);
   for (let s = 0; s < 5; s++) {
-    const stripe = new THREE.Mesh(new THREE.BoxGeometry(width * .188, .025, 2.08), mat(s % 2 ? '#f2dab0' : districtNames[index % districtNames.length][2]));
-    stripe.position.set(-width * .376 + s * width * .188, 2.68, depth * .5 + .94); root.add(stripe);
+    const stripe = new THREE.Mesh(new THREE.BoxGeometry(2.08, .025, width * .188), mat(s % 2 ? '#f2dab0' : districtNames[index % districtNames.length][2]));
+    stripe.position.set(awningX, 2.68, -width * .376 + s * width * .188); root.add(stripe);
   }
   // Crates and flower baskets outside market shops.
   for (let k = 0; k < 3; k++) {
     const crate = new THREE.Mesh(new THREE.BoxGeometry(.9, .62 + rand() * .25, .8), mat(['#9c6a37', '#ad493e', '#55774d'][k]));
-    crate.position.set(side * (-width * .25 + k * width * .25), .38, depth * .5 + 2.2); root.add(crate);
+    crate.position.set(-side * (width / 2 + 1.55), .38, -width * .25 + k * width * .25); root.add(crate);
     const fruit = new THREE.Mesh(new THREE.SphereGeometry(.12, 9, 7), mat(['#dfb34d', '#c24838', '#629249'][k]));
     fruit.position.set(crate.position.x, .82, crate.position.z); root.add(fruit);
   }
-  const lamp = new THREE.PointLight('#ffbb78', 8, 14, 2); lamp.position.set(0, 3.8, depth * .5 + 1.2); root.add(lamp);
+  const lamp = new THREE.PointLight('#ffbb78', 8, 14, 2); lamp.position.set(-side * (width / 2 + 1.4), 3.8, 0); root.add(lamp);
   // Short overhead power lines, common above the older market streets.
   for (let z of [-10, 4, 18]) {
     const cable = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, 17, 5), mat('#252525', .8, .2));
